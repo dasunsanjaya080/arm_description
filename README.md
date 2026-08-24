@@ -57,9 +57,9 @@ ros2 launch arm_description display.launch.py
 
 ---
 
-## Getting Started (For Collaborators)
+## Getting Started 
 
-This repo only contains the `arm_description` package — not a full ROS2 workspace. Each collaborator needs to set up their own workspace locally.
+This repo only contains the `arm_description` package — not a full ROS2 workspace.  needs to set up their own workspace locally.
 
 1. **Create a workspace**
    ```bash
