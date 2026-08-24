@@ -1,0 +1,1 @@
+controller_joint_names: ['', 'base_first_joint', 'first_second_joint', 'second_third_joint', 'third_fourth_joint', 'fourth_fifth_joint', 'fifth_sixth_joint', ]

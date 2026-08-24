@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<robot
+  name="arm">
+  <link
+    name="world" />
+  <joint
+    name="world_to_base_joint"
+    type="fixed">
+    <parent
+      link="world" />
+    <child
+      link="base_link" />
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+  </joint>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-7.32666280333299E-19 -5.57720668920226E-19 0.0134744892417906"
+        rpy="0 0 0" />
+      <mass
+        value="0.0316156540337574" />
+      <inertia
+        ixx="3.24895244064084E-05"
+        ixy="2.4932758244797E-36"
+        ixz="-1.24082210968355E-21"
+        iyy="3.24895244064084E-05"
+        iyz="-9.34175626172626E-21"
+        izz="5.53095239296579E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="first_link">
+    <inertial>
+      <origin
+        xyz="0.000250626951969669 0.00562117204957245 0.0240901342187508"
+        rpy="0 0 0" />
+      <mass
+        value="0.0556171665767205" />
+      <inertia
+        ixx="3.08808135139919E-05"
+        ixy="-3.91842121545619E-07"
+        ixz="-2.23327033791819E-08"
+        iyy="2.21105107085802E-05"
+        iyz="-5.00894668071958E-07"
+        izz="2.47840149843681E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/first_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/first_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_first_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0.043"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="first_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="50"
+      velocity="3.5" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="second_link">
+    <inertial>
+      <origin
+        xyz="-0.0166982490974192 -0.0670590650564175 -0.0288198997283462"
+        rpy="0 0 0" />
+      <mass
+        value="0.0608409027384553" />
+      <inertia
+        ixx="4.47483015344962E-05"
+        ixy="-8.86362145967612E-06"
+        ixz="2.99271920175442E-07"
+        iyy="1.13597000527438E-05"
+        iyz="1.20185723354864E-06"
+        izz="4.53894656280631E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/second_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.55 0.55 0.58 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/second_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="first_second_joint"
+    type="revolute">
+    <origin
+      xyz="0.001579 0.035415 0.045"
+      rpy="-1.5708 0 -0.044557" />
+    <parent
+      link="first_link" />
+    <child
+      link="second_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="50"
+      velocity="3.5" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="third_link">
+    <inertial>
+      <origin
+        xyz="0.0418828265126475 -0.0358820727893258 -0.0301663331245101"
+        rpy="0 0 0" />
+      <mass
+        value="0.0571811943071898" />
+      <inertia
+        ixx="2.03035775846982E-05"
+        ixy="1.16309979433909E-05"
+        ixz="-1.00924273856638E-06"
+        iyy="2.39151215933984E-05"
+        iyz="8.64643410289347E-07"
+        izz="3.033421846325E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/third_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.68 0.68 0.70 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/third_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="second_third_joint"
+    type="revolute">
+    <origin
+      xyz="-0.024163 -0.097037 0.00345"
+      rpy="0 0 0" />
+    <parent
+      link="second_link" />
+    <child
+      link="third_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="50"
+      velocity="3.5" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="fourth_link">
+    <inertial>
+      <origin
+        xyz="0.0427923091518454 0.00387296406671064 -0.0443677221566922"
+        rpy="0 0 0" />
+      <mass
+        value="0.0334757368545071" />
+      <inertia
+        ixx="5.34352396828878E-06"
+        ixy="-3.93514734431008E-07"
+        ixz="-3.0329024117142E-08"
+        iyy="1.7712287056586E-05"
+        iyz="-8.10446940800524E-09"
+        izz="1.64532575340096E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/fourth_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.42 0.42 0.45 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/fourth_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="third_fourth_joint"
+    type="revolute">
+    <origin
+      xyz="0.060753 -0.052049 0.00345"
+      rpy="0 0 0" />
+    <parent
+      link="third_link" />
+    <child
+      link="fourth_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="50"
+      velocity="3.5" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="fifth_link">
+    <inertial>
+      <origin
+        xyz="-0.000898857054947253 -0.00407836376699913 0.0149644845545724"
+        rpy="0 0 0" />
+      <mass
+        value="0.0163109479589868" />
+      <inertia
+        ixx="2.26039796967703E-06"
+        ixy="-5.84264210745009E-08"
+        ixz="2.17885639324119E-07"
+        iyy="2.60090331690253E-06"
+        iyz="5.41072433827104E-08"
+        izz="3.1212090299993E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/fifth_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/fifth_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fourth_fifth_joint"
+    type="revolute">
+    <origin
+      xyz="0.080759 0.0052483 -0.04306"
+      rpy="0.02349 1.5708 0" />
+    <parent
+      link="fourth_link" />
+    <child
+      link="fifth_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="50"
+      velocity="3.5" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="sixth_link">
+    <inertial>
+      <origin
+        xyz="0.0144696220155915 0.00615336562179949 -0.0092280071066034"
+        rpy="0 0 0" />
+      <mass
+        value="0.00283131414707451" />
+      <inertia
+        ixx="1.71589779173986E-07"
+        ixy="-7.15939594948607E-08"
+        ixz="8.43260435518472E-08"
+        iyy="3.32305260587839E-07"
+        iyz="3.29012998885602E-08"
+        izz="2.48992231122174E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/sixth_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.501960784313725 0.501960784313725 0.501960784313725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://arm_description/meshes/sixth_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fifth_sixth_joint"
+    type="revolute">
+    <origin
+      xyz="0.0055 0.01205 0.019"
+      rpy="1.5708 -1.5262 3.1416" />
+    <parent
+      link="fifth_link" />
+    <child
+      link="sixth_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="50"
+      velocity="3.5" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+</robot>
