@@ -92,15 +92,7 @@ This repo only contains the `arm_description` package — not a full ROS2 worksp
    ```
    RViz should open with the arm model loaded.
 
-### Branching Workflow
 
-Since multiple people will be editing URDF/meshes, avoid pushing directly to `main`:
-
-- Branch off `main` for your work: `git checkout -b <name>/<feature>`
-- Push your branch and open a pull request instead of committing straight to `main`
-- Review changes before merging to avoid overwriting teammates' work
-
----
 
 ## Joint Configuration
 
